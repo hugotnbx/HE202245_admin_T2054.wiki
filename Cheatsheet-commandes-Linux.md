@@ -1,1 +1,1 @@
-Bienvenue !
+**man** --> documentation sous forme de page de manuel sur une commande
