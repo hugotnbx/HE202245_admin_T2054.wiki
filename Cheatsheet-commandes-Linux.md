@@ -1,7 +1,8 @@
 **man** -> documentation sous forme de page de manuel sur une commande
+
 **pwd** -> indique le chemin absolu du répertoire dans lequel on se trouve pour le moment 
 
-**whoami, who am i, 
+**whoami, who am i** -> affiche le nom de l'utilisateur 
 
 **ls** -> affiche la liste des fichiers présents dans un répertoire 
 
