@@ -62,7 +62,7 @@
 
 > > * **sudo apt update** -> permet de mettre à jour un logiciel/package
 
-* **echo** -> permet d'afficher du texte à l'écran
+* **echo** -> permet d'afficher du texte ou des valeurs à l'écran
 
 * **adduser** -> crée un nouvel utilisateur
 
@@ -71,3 +71,17 @@
 * **chown** -> change le propriétaire d'un fichier/répertoire
 
 * **chgrp** -> change le groupe associé à un fichier/répertoire
+
+* **kill** -> force un processus à quitter
+
+* **apt list --installed** -> affiche une liste des programmes installés sur la machine
+
+## Partie réseau
+
+* **ifconfig** -> affiche les interfaces réseau du système
+
+* **ip addr** -> affiche les informations de configuration des interfaces réseau de la machine
+
+* **ping** -> utilisé pour tester la connexion réseau entre 2 machines distantes 
+
+* ****
