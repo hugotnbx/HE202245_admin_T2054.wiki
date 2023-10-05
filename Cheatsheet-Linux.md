@@ -52,6 +52,8 @@
 
 * **sort** -> trie un fichier par ordre alphabétique croissant
 
+> > * **sort -r** -> trie un fichier par ordre alphabétique décroissant
+
 * **umask** -> définit les permissions par défaut des fichiers/répertoires crées par l'utilisateur
 
 * **chmod** -> modifie les permissions d'un fichier/répertoire
