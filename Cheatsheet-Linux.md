@@ -1,6 +1,4 @@
 # Commandes utiles Linux
-> 
-***
 
 * **man** -> documentation sous forme de page de manuel sur une commande
 
@@ -30,10 +28,10 @@
 
 * **cp** -> copie un fichier/répertoire
  
-> -> copie un fichier/répertoire dans un autre répertoire
+> > -> copie un fichier/répertoire dans un autre répertoire
 
 * **mv** -> déplace un fichier/répertoire dans un autre répertoire
-       -> renomme un fichier/répertoire
+> > -> renomme un fichier/répertoire
 
 * **cat** -> affiche le contenu d'un fichier
 
