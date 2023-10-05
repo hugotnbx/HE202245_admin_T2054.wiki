@@ -114,7 +114,7 @@
 
 * **/etc/host.conf** -> spécifie la manière dont la résolution DNS doit être effectuée sur le système
 
-* **/etc/resolv.conf ** -> utilisé pour configurer les paramètres de résolution DNS
+* **/etc/resolv.conf** -> utilisé pour configurer les paramètres de résolution DNS
 
 * **/etc/services** -> associe des noms de service à des numéros de port
 
