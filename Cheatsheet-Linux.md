@@ -29,7 +29,8 @@
 * **cd** -> sert à se déplacer vers un répertoire
 
 * **cp** -> copie un fichier/répertoire
-       -> copie un fichier/répertoire dans un autre répertoire
+ 
+         -> copie un fichier/répertoire dans un autre répertoire
 
 * **mv** -> déplace un fichier/répertoire dans un autre répertoire
        -> renomme un fichier/répertoire
