@@ -143,3 +143,9 @@
 * **/var/log** -> contient les fichiers journaux log du système
 
 * **/var/log/messages** -> contient toute sorte de messages du système
+
+## Gestion des services
+
+* **systemctl** -> gère les services système en utilisant le système d'initialisation systemd
+
+* **systemctl list-units --type service** -> affiche une liste des services actifs
