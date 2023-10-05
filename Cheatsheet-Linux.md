@@ -34,3 +34,20 @@
 
 * **cat** -> affiche le contenu d'un fichier
 
+* **vi/vim/nano** -> crée un fichier et l'ouvre dans un éditeur de texte
+
+* **head -n** -> affiche les n premières lignes d'un fichier
+
+* **tail -n** -> affiche les n dernières lignes d'un fichier
+
+* **grep** -> affiche les lignes d'un fichier qui contiennent le mot spécifié 
+
+> > * **grep -v** -> affiche les lignes d'un fichier qui ne contiennent pas le mot spécifié 
+
+* **find** -> cherche des fichiers ou répertoires
+
+* **sort** -> trie un fichier par ordre alphabétique croissant
+
+* **umask** -> modifie le masque de création des fichiers
+
+* **chmod** -> change les permissions d'un fichier
