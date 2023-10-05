@@ -16,6 +16,8 @@
 
 > > * **ls -l** -> affiche la liste des fichiers présents dans un répertoire ainsi que certaines caractéristiques tels que les droits sur les fichiers, le propriétaire, ...
 
+* **ps** -> affiche les processus actifs sur le système
+
 * **touch** -> crée un fichier vide
 
 * **mkdir** -> crée un répertoire vide
@@ -48,6 +50,24 @@
 
 * **sort** -> trie un fichier par ordre alphabétique croissant
 
-* **umask** -> modifie le masque de création des fichiers
+* **umask** -> définit les permissions par défaut des fichiers/répertoires crées par l'utilisateur
 
-* **chmod** -> change les permissions d'un fichier
+* **chmod** -> modifie les permissions d'un fichier/répertoire
+
+* **su** -> prendre l'identité d'un autre utilisateur
+
+* **sudo** -> permet d'exécuter une commande en tant qu'administrateur 
+
+> > * **sudo apt install** -> permet d'installer un logiciel/package
+
+> > * **sudo apt update** -> permet de mettre à jour un logiciel/package
+
+* **echo** -> permet d'afficher du texte à l'écran
+
+* **adduser** -> crée un nouvel utilisateur
+
+* **addgroup/groupadd** -> crée un nouveau groupe d'utilisateurs
+
+* **chown** -> change le propriétaire d'un fichier/répertoire
+
+* **chgrp** -> change le groupe associé à un fichier/répertoire
