@@ -12,9 +12,9 @@
 
 * **ls** -> affiche la liste des fichiers présents dans un répertoire 
 
-* **ls -a** -> affiche la liste des fichiers présents dans un répertoire, y compris ceux qui commencent par un point
+> > * **ls -a** -> affiche la liste des fichiers présents dans un répertoire, y compris ceux qui commencent par un point
 
-* **ls -l** -> affiche la liste des fichiers présents dans un répertoire ainsi que certaines caractéristiques tels que les droits sur les fichiers, le propriétaire, ...
+> > * **ls -l** -> affiche la liste des fichiers présents dans un répertoire ainsi que certaines caractéristiques tels que les droits sur les fichiers, le propriétaire, ...
 
 * **touch** -> crée un fichier vide
 
@@ -22,16 +22,15 @@
 
 * **rm** -> supprime un fichier
 
+> > * **rm -r** -> supprime un répertoire et tout son contenu
+
 * **rmdir** -> supprime un répertoire 
 
 * **cd** -> sert à se déplacer vers un répertoire
 
-* **cp** -> copie un fichier/répertoire
- 
-> > -> copie un fichier/répertoire dans un autre répertoire
+* **cp** -> copie un fichier/répertoire OU copie un fichier/répertoire dans un autre répertoire
 
-* **mv** -> déplace un fichier/répertoire dans un autre répertoire
-> > -> renomme un fichier/répertoire
+* **mv** -> déplace un fichier/répertoire dans un autre répertoire OU renomme un fichier/répertoire
 
 * **cat** -> affiche le contenu d'un fichier
 
