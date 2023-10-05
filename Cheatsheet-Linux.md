@@ -2,7 +2,7 @@
 
 ## Partie système
 
-* **man** -> documentation sous forme de page de manuel sur une commande
+* **man** -> documentation sur une commande
 
 * **pwd** -> indique le chemin absolu du répertoire dans lequel on se trouve pour le moment 
 
