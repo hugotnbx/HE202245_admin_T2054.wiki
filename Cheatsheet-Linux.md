@@ -1,5 +1,7 @@
 # Commandes utiles Linux
 
+## Partie système
+
 * **man** -> documentation sous forme de page de manuel sur une commande
 
 * **pwd** -> indique le chemin absolu du répertoire dans lequel on se trouve pour le moment 
@@ -84,4 +86,60 @@
 
 * **ping** -> utilisé pour tester la connexion réseau entre 2 machines distantes 
 
-* ****
+* **arp** -> affiche la table arp du système
+
+* **route** -> affiche la table de routage du système
+
+* **traceroute** -> affiche le chemin qu'un paquet prend pour atteindre une machine distante lors d'un ping
+
+* **netstat** -> affiche des informations sur les connexions réseau actives
+
+> > * **netstat -lnptu** -> affiche les connexions réseau TCP et UDP en cours d'écoute sur des ports spécifiques
+
+* **telnet** -> établit une connexion avec un autre ordinateur
+
+* **ssh** -> se connecte de manière sécurisée sur un autre ordinateur 
+
+* **scp/sftp** -> permet de transférer des fichiers de manière sécurisée avec une machine distante via une connexion ssh
+
+## Fichiers de configuration
+
+* **/etc** -> répertoire contenant les fichiers de configuration des services
+
+* **/etc/networks** -> contient une liste de réseaux et leurs noms
+
+* **/etc/hosts** -> associe des adresses IP à des noms de domaine ou à des noms d'hôte
+
+* **/etc/host.conf** -> spécifie la manière dont la résolution DNS doit être effectuée sur le système
+
+* **/etc/resolv.conf ** -> utilisé pour configurer les paramètres de résolution DNS
+
+* **/etc/services** -> associe des noms de service à des numéros de port
+
+* **/etc/sysconfig** -> contient des fichiers de configuration utilisés pour paramétrer des services
+
+* **/etc/default/useradd** -> contient des paramètres par défaut pour la commande useradd
+
+* **/etc/passwd** -> stocke les informations des comptes utilisateurs
+
+* **/etc/shadow** -> stocke les informations des comptes utilisateurs (seulement lisible par l'utilisateur root)
+
+* **/etc/group** -> stocke les informations sur les groupes d'utilisateurs
+
+* **/etc/fstab** -> contient des informations sur les systèmes de fichiers et les points de montage
+
+* **/etc/rsyslog.conf** -> spécifie les règles sur les messages du journal
+
+* **/etc/sudoers** -> définit les privilèges de la commande sudo
+
+## Autres fichiers utiles
+
+* **/home** -> contient les fichiers des utilisateurs
+
+* **/dev** -> contient les fichiers spéciaux relatifs aux périphériques
+
+## Journaux système
+
+* **/var/log** -> contient les fichiers journaux log du système
+
+* **/var/log/messages** -> contient toute sorte de messages du système
