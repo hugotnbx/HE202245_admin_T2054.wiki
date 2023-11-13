@@ -200,3 +200,46 @@ Les échanges DHCP consistent essentiellement en un échange de quatre messages 
 2. Un ou plusieurs serveurs DHCP ayant reçu la requête du client répondent à ce dernier par un message DHCPOFFER proposant une adresse IP.
 3. Le client choisit une adresse IP parmi celles reçues. Il envoie un message DHCPREQUEST contenant cette adresse à tous les serveurs DHCP, donc en broadcast. De la sorte, le serveur l’ayant proposée peut confirmer la réservation, et les autres serveurs savent que le client a décliné leurs offres.
 4. Le serveur confirme pour de bon l’allocation de l’adresse dans un message DHCPACK. A la réception de ce message, le client peut utiliser l’adresse IP allouée.
+
+L’utilisation du broadcast est importante dans les échanges DHCP, d’une part pour pouvoir communiquer avec tous les serveurs DHCP, et d’autre part, pour que les serveurs puissent communiquer avec le client avant que ce dernier n’ait reçu son adresse.
+
+## DNS
+
+**DNS** (**D**omain **N**ame **S**ystem) -> permet aux utilisateurs d'identifier des machines par des noms DNS plutôt que par des adresses IP
+
+Le service DNS permet également la localisation des services dans un réseau.
+
+### Nommage DNS
+
+Un nom DNS est composé d’un nom d’hôte et d’un ou plusieurs noms de domaines imbriqués. Les domaines sont des divisions de l’ensemble des machines de l’Internet, chaque domaine étant géré par une entité administrative distincte.
+
+Les **TLD** (**T**op **L**evel **D**omains) : 
+* géographiques (.be, .fr, .eu, ...)
+* génériques (.com, .gov, .edu, ...)
+* commerciaux (.airbus, .apple, .kinder, ...)
+
+Lorsqu’un domaine est inclus dans un domaine de plus haut niveau, on dit qu’il est un sous-domaine de ce dernier.
+
+Un nom DNS complet s’appelle un **FQDN** (**F**ully **Q**ualified **D**omain **N**ame). Par convention, un FQDN doit toujours se terminer par un point.
+
+### Resources Records DNS
+
+Le but premier du DNS est d’associer des noms DNS à des adresses IP. L’information que constitue cette association est représentée dans un format particulier, appelé Resource Record (RR).
+En plus des associations nom/IP, les Resource Records DNS permettent d’enregistrer d’autres types d’information utiles pour un domaine DNS.
+
+Chaque Resource Record contient les champs suivant :
+* Le nom de la ressource à laquelle le RR fait référence
+* Le type du RR
+* La classe indique l’espace de noms concernés. Il en existe plusieurs, mais en pratique, seule la classe Internet (valeur IN) est utilisée.
+* Un TTL éventuel indiquant la durée de validité du RR
+* Et enfin, les données (par ex. IP)
+
+Les types possibles de RRs sont : 
+* Type A : Le RR concerne une adresse IPv4 pour l’hôte dont le nom est spécifié
+* Type AAAA : Le RR concerne une adresse IPv6 pour l’hôte dont le nom est spécifié
+* NS : Le RR concerne le nom du serveur DNS du domaine dont le nom est spécifié
+* MX : Le RR concerne le nom du serveur mail dont le nom du domaine est spécifié
+
+### Architecture DNS
+
+#### Serveurs de noms
