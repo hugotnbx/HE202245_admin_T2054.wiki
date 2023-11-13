@@ -99,3 +99,10 @@ Les numéros de ports TCP et UDP sont divisés en 3 catégories :
 
 * Le champ Window -> indique la quantité maximum d’octets qui peuvent être en transit sur le réseau à un moment donné (valeur du champ peut évoluer au cours de la transmission)
 * Le checksum (16 bits) -> permet de s'assurer que les données n'ont pas été corrompues pendant la transmission
+
+### Déroulement d'une session TCP
+
+Une connexion TCP contient 3 phases : 
+* l'ouverture de la connexion -> émetteur s'assure que le destinataire est disponible
+* l'échange de données -> chacun peut envoyer des données
+* la fermeture de la connexion -> chacun ferme son canal et toutes les données sont considérées comme transmises 
