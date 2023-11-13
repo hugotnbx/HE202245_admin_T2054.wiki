@@ -90,8 +90,12 @@ Les numéros de ports TCP et UDP sont divisés en 3 catégories :
 * Le numéro d'accusé de réception -> permet au receveur d'annoncer à l'émetteur le numéro du prochain octet attendu -> permet de vérifier si toutes les données sont bien arrivées à destination
 * Les flags : 
 > flag ACK -> indique si le segment contient un numéro d’accusé de réception valide
+
 > flag RST -> indique que la connexion doit être interrompue immédiatement
+
 > flag SYN -> indique une demande d’ouverture de connexion
-> flag FIN -> indique qu’un des interlocuteurs a terminé ses transferts et que la connexion peut être interrompue dans cette direction.
+
+> flag FIN -> indique qu’un des interlocuteurs a terminé ses transferts et que la connexion peut être interrompue dans cette direction
+
 * Le champ Window -> indique la quantité maximum d’octets qui peuvent être en transit sur le réseau à un moment donné (valeur du champ peut évoluer au cours de la transmission)
 * Le checksum (16 bits) -> permet de s'assurer que les données n'ont pas été corrompues pendant la transmission
