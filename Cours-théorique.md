@@ -207,7 +207,11 @@ L’utilisation du broadcast est importante dans les échanges DHCP, d’une par
 
 **DNS** (**D**omain **N**ame **S**ystem) -> permet aux utilisateurs d'identifier des machines par des noms DNS plutôt que par des adresses IP
 
-Le service DNS permet également la localisation des services dans un réseau.
+Le service DNS permet également la localisation des services dans un réseau. 
+
+Le port utilisé pour le DNS est le port 53.
+
+Le DNS utilise les 2 protocoles transport TCP et UDP. La plupart du temps, les requêtes et les réponses DNS sont courtes, et il est essentiel que l’échange soit rapide. Le protocole UDP sera utilisé dans ce cas de figure. Lorsque les informations échangées font plus que 512 octets, l’utilisation de TCP est requise.
 
 ### Nommage DNS
 
@@ -235,11 +239,33 @@ Chaque Resource Record contient les champs suivant :
 * Et enfin, les données (par ex. IP)
 
 Les types possibles de RRs sont : 
-* Type A : Le RR concerne une adresse IPv4 pour l’hôte dont le nom est spécifié
-* Type AAAA : Le RR concerne une adresse IPv6 pour l’hôte dont le nom est spécifié
-* NS : Le RR concerne le nom du serveur DNS du domaine dont le nom est spécifié
-* MX : Le RR concerne le nom du serveur mail dont le nom du domaine est spécifié
+* Type A -> Le RR concerne une adresse IPv4 pour l’hôte dont le nom est spécifié
+* Type AAAA -> Le RR concerne une adresse IPv6 pour l’hôte dont le nom est spécifié
+* NS -> Le RR concerne le nom du serveur DNS du domaine dont le nom est spécifié
+* MX -> Le RR concerne le nom du serveur mail dont le nom du domaine est spécifié
 
-### Architecture DNS
+### Serveurs de noms
 
-#### Serveurs de noms
+Le nommage DNS hiérarchique permet de garantir l'unicité des noms de machines mais ne nous permet pas de réduire la taille du fichier "hosts".
+
+Plutôt que de regrouper toutes les informations DNS en un seul fichier qui sera dupliqué sur toutes les machines, elles vont plutôt être distribuées entre un ensemble de serveurs DNS possédant chacun un sous-ensemble des noms DNS. 
+
+Ces serveurs sont appelés "serveurs de noms" ou SOA "serveurs autoritaires". 
+
+Le fichier “hosts” présent sur chaque hôte ne servira plus qu’à garder les quelques informations DNS qui lui sont propres.
+
+Un serveur de noms n'accepte pas de requêtes récursives.
+
+### Domaines, zones et délégation
+
+Si un nom se trouve directement dans un domaine, alors le serveur DNS pourra donner l’information la concernant. 
+
+Par contre, si ce nom se trouve dans un sous-domaine, alors le serveur DNS utilisera le mécanisme de délégation -> il renverra le client vers le serveur DNS du sous-domaine.
+
+Une zone = domaine - sous-domaines
+
+### Résolveur DNS
+
+Un résolveur DNS accepte les requêtes récursives.
+
+Requête récursive = requête d'un client au résolveur
