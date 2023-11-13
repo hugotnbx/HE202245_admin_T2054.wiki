@@ -149,3 +149,12 @@ Si un évènement imprévu interrompt la connexion, l'OS interrompt directement 
 * SMTP, POP, IMAP -> pour les mails
 * FTP -> applications de transfert de fichiers
 * SSH -> protocoles d'accès distant
+
+## Interface avec la couche transport
+
+L'OS fournit des structures de données logicielles appelés “sockets” qui jouent le rôle d’interface entre les applications et le réseau. 
+
+Chaque socket représente une connexion TCP ou une communication UDP, et des appels système sont disponibles pour interagir avec ces sockets.
+
+# La couche applicative
+
