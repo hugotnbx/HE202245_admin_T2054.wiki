@@ -158,3 +158,45 @@ Chaque socket représente une connexion TCP ou une communication UDP, et des app
 
 # La couche applicative
 
+## DHCP
+
+### Rôle du service
+
+Dans le cas des serveurs, la configuration en IP statique est préférée, pour des raisons de stabilité.
+
+Par contre, pour les utilisateurs, devoir configurer l’adresse IP pour chaque nouvelle machine entrant dans le réseau est contraignant. On préférera donc l’adressage dynamique : au lieu de nécessiter une intervention manuelle pour la configuration, la machine utilisateur demandera l’adresse IP à un serveur dédié, qui se charge de distribuer les adresses selon les guidelines données par l’administrateur.
+
+**DHCP** (**D**ynamic **H**ost **C**onfiguration **P**rotocol) -> attribue dynamiquement des adresses IP
+
+DHCP est le protocole successeur de BOOTP, et il a donc hérité de ses numéros de ports -> UDP 67 et 68
+
+En plus de l’attribution de l’adresse IP, le DHCP peut également transmettre différents paramètres pour la configuration du poste utilisateur : 
+* l'adresse du subnet
+* l'adresse IP de la passerelle pour sortir du subnet
+* l'adresse du résolveur DNS
+
+### Paramètres pour la couche transport
+
+Le protocole DHCP utilise le protocole transport UDP car : 
+* il doit faire des envois en broadcast, ce qui n’est pas possible avec TCP
+* il nécessite des échanges rapides de messages courts, et l’établissement de connection TCP prend du temps
+* il intervient au niveau d’un réseau privé qui ne devrait normalement pas subir beaucoup de pertes
+
+Le port 67 est réservé au serveur DHCP et le 68 au client.
+
+### Format des messages DHCP
+
+* dans les flags Bootp, le flag “Broadcast”, qui servira à indiquer si le client sait recevoir des messages unicast avant d’avoir formellement reçu son adresse IP ou non
+* le champ “Your IP Address” qui sert au serveur pour indiquer au client l’adresse IP proposée
+* l’option “53” : “DHCP Message Type”, qui indiquera le type de message (Discover, Offer, …)
+* les options contenant les informations concernant la durée du prêt de l’adresse : IP Address Lease Time notamment
+* l’option “55” “Parameter Request List” permettant au client d’indiquer les informations qu’il souhaiterait obtenir du serveur en plus de l’IP
+* les autres options contenant diverses informations comme le masque de sous-réseau, l’IP du résolveur DNS, ...
+
+### Etapes d'un échange DHCP
+
+Les échanges DHCP consistent essentiellement en un échange de quatre messages entre un poste nouvellement arrivé sur le réseau et un ou plusieurs serveur(s) DHCP. Lorsqu’un poste arrive sur un subnet, il ne connait rien de l’adressage IP de ce subnet, ni même de la localisation du serveur DHCP. Afin de pouvoir joindre ce dernier et tant qu’il ne dispose pas lui-même d’une adresse IP, il doit donc passer par le broadcast. L’échange va se passer comme suit :
+1. Le client envoie un message DHCPDISCOVER pour contacter un ou plusieurs serveurs DHCP. Il utilise l’adresse IP source 0.0.0.0 puisqu’il n’en possède pas, et 255.255.255.255 (broadcast) comme adresse destination, puisqu’il ne sait pas comment joindre le(s) serveur(s) DHCP. Il indique éventuellement en option de son message la liste des paramètres qu’il souhaite obtenir (masque, gateway, DNS,…)
+2. Un ou plusieurs serveurs DHCP ayant reçu la requête du client répondent à ce dernier par un message DHCPOFFER proposant une adresse IP.
+3. Le client choisit une adresse IP parmi celles reçues. Il envoie un message DHCPREQUEST contenant cette adresse à tous les serveurs DHCP, donc en broadcast. De la sorte, le serveur l’ayant proposée peut confirmer la réservation, et les autres serveurs savent que le client a décliné leurs offres.
+4. Le serveur confirme pour de bon l’allocation de l’adresse dans un message DHCPACK. A la réception de ce message, le client peut utiliser l’adresse IP allouée.
