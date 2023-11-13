@@ -68,3 +68,30 @@ Les numéros de ports TCP et UDP sont divisés en 3 catégories :
 * Le port de destination (16 bits)
 * La longueur du segment (16 bits) -> max 64ko
 * Le checksum (16 bits) -> permet de s'assurer que les données n'ont pas été corrompues pendant la transmission
+
+### Usages UDP
+
+* **DNS** (**D**omain **N**ame **S**ystem) -> lorsque les messages échangés sont courts (peut aussi utilisé TCP)
+* **NFS** (**N**etwork **F**ile **S**ystem) -> requêtes/réponses courtes
+* DHCP -> requêtes/réponses courtes
+
+## Le protocole TCP
+
+**TCP** (**T**ransmission **C**ontrol **P**rotocol) 
+* mode flux d'octets
+* orienté connexion
+* fiable (sans erreurs)
+
+### Entête TCP
+
+* Le port source (16 bits)
+* Le port de destination (16 bits)
+* Le numéro de séquence -> identifie le numéro du premier octet de données dans l'ensemble du flux de données transmis -> permet de reconstituer le flux de données et détecter les pertes chez le destinataire
+* Le numéro d'accusé de réception -> permet au receveur d'annoncer à l'émetteur le numéro du prochain octet attendu -> permet de vérifier si toutes les données sont bien arrivées à destination
+* Les flags : 
+> flag ACK -> indique si le segment contient un numéro d’accusé de réception valide
+> flag RST -> indique que la connexion doit être interrompue immédiatement
+> flag SYN -> indique une demande d’ouverture de connexion
+> flag FIN -> indique qu’un des interlocuteurs a terminé ses transferts et que la connexion peut être interrompue dans cette direction.
+* Le champ Window -> indique la quantité maximum d’octets qui peuvent être en transit sur le réseau à un moment donné (valeur du champ peut évoluer au cours de la transmission)
+* Le checksum (16 bits) -> permet de s'assurer que les données n'ont pas été corrompues pendant la transmission
