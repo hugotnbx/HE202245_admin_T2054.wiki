@@ -1,6 +1,6 @@
 # Introduction
 
-Modèle TCP/IP : 
+**Modèle TCP/IP :** 
 * Couche application
 * Couche transport
 * Couche internet
