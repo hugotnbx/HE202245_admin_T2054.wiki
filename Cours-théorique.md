@@ -106,3 +106,19 @@ Une connexion TCP contient 3 phases :
 * l'ouverture de la connexion -> émetteur s'assure que le destinataire est disponible
 * l'échange de données -> chacun peut envoyer des données
 * la fermeture de la connexion -> chacun ferme son canal et toutes les données sont considérées comme transmises 
+
+### Ouverture de connexion TCP
+
+Tout d’abord, l’hôte qui souhaite établir la connexion (A) envoie un segment SYN contenant le premier numéro de séquence de la transmission dans cette direction.
+
+Ensuite, le destinataire (B) envoie à son tour un segment, qui aura deux significations : 
+* un flag ACK signalant que le segment contient l’accusé de réception du SYN reçu de A, validant la demande d’ouverture dans ce sens
+* un flag SYN demandant l’ouverture de l’autre direction de transmission (de B vers A). Ce segment contiendra également le premier numéro de séquence du flux B-A.
+
+Pour finir cet établissement de connexion, un troisième segment est envoyé, par A, contenant un ACK validant l’ouverture du flux B-A.
+
+> Pour des raisons de sécurité, les numéros de séquence commencent à une valeur initiale aléatoire, et non à 0.
+
+> Un segment avec le flag SYN activé consomme un octet de données : Le numéro de séquence suivant est incrémenté.
+
+> Le flag ACK ne consomme pas de numéro de séquence, et le segment suivant aura donc le même numéro.
