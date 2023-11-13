@@ -73,7 +73,7 @@ Les numéros de ports TCP et UDP sont divisés en 3 catégories :
 
 * **DNS** (**D**omain **N**ame **S**ystem) -> lorsque les messages échangés sont courts (peut aussi utilisé TCP)
 * **NFS** (**N**etwork **F**ile **S**ystem) -> requêtes/réponses courtes
-* DHCP -> requêtes/réponses courtes
+* **DHCP** -> requêtes/réponses courtes
 
 ## Le protocole TCP
 
@@ -122,3 +122,30 @@ Pour finir cet établissement de connexion, un troisième segment est envoyé, p
 > Un segment avec le flag SYN activé consomme un octet de données : Le numéro de séquence suivant est incrémenté.
 
 > Le flag ACK ne consomme pas de numéro de séquence, et le segment suivant aura donc le même numéro.
+
+### Transmission de données TCP
+
+Une fois la connexion établie, les deux entités échangent des données de manière bidirectionnelle. 
+
+Chaque segment peut contenir des données et/ou des accusés de réception, selon la présence ou non d’un payload et du flag ACK.
+
+Durant cette transmission, des pertes de segments peuvent survenir. Dans ce cas, l’émetteur doit pouvoir détecter ces pertes et retransmettre les données manquantes.
+
+Il utilise pour cela un timer de retransmission. Si ce dernier expire, il retransmet ses données.
+
+### Fermeture de connexion TCP
+
+Les 2 directions de transmissions doivent être fermées indépendamment.
+
+Pour cela, chaque direction, lorsqu’elle a fini sa transmission, envoie un FIN, puis attend un ACK de confirmation.
+
+La communication est entièrement terminée à la fin des deux échanges FIN/ACK.
+
+Si un évènement imprévu interrompt la connexion, l'OS interrompt directement la connexion TCP en envoyant un segment avec le flag RST. La fermeture est abrupte : les données en transit sont potentiellement perdues.
+
+### Usages TCP
+
+* HTTP -> échanges de documents Web
+* SMTP, POP, IMAP -> pour les mails
+* FTP -> applications de transfert de fichiers
+* SSH -> protocoles d'accès distant
