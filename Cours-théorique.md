@@ -27,17 +27,44 @@ La couche réseau est :
 
 La couche transport utilise principalement 2 protocoles : 
 
-1. TCP : 
+**1. TCP :** 
 * mode flux d'octets
 * orienté connexion
 * fiable
 
 -> principalement utilisé pour tout les transferts qui ont besoin de fiabilité
 
-2. UDP : 
+**2. UDP :** 
 * mode datagramme
 * sans connexion
 * non fiable
 
 -> principalement utilisé pour les applications qui échangent des messages courts ou qui ont besoin de délais courts (UDP plus rapide que TCP)
 
+## Multiplexage
+
+Un flux de communication transport est identifié par : 
+* adresse IP source
+* adresse IP de destination
+* port source
+* port de destination
+* protocole transport (TCP ou UDP)
+
+Les numéros de ports TCP et UDP sont divisés en 3 catégories : 
+1. les ports privilégiés (1 à 1023)
+2. les ports réservés (1024 à 49151) -> pour les serveurs
+3. les ports éphémères (49152 à 65535) -> pour les clients
+
+## Le protocole UDP
+
+**UDP** (**U**ser **D**atagram **P**rotocol) : 
+* mode datagramme
+* sans connexion
+* non fiable (mais avec détection d'erreurs)
+
+### Entête UDP
+
+* Le port source (16 bits)
+* Le port de destination (16 bits)
+* La longueur du segment (16 bits) -> max 64ko
+* Le checksum (16 bits) -> permet de s'assurer que les données n'ont pas été corrompues pendant la transmission
