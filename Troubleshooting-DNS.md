@@ -23,7 +23,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ## Collecte des symptômes
 
-**ipconfig** : utilisé sur la machine "Client-1"
+**ifconfig** : utilisé sur la machine "Client-1"
 
 Output : 
 
