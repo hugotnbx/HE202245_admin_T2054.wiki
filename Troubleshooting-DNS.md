@@ -25,7 +25,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * **ifconfig** : utilisé sur la machine "Client-1"
 
-Output : 
+> Output : 
 
 ## Description du problème 
 
