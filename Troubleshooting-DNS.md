@@ -59,7 +59,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Output : 
 
-> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
 
 * Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
@@ -69,7 +69,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Output : 
 
-> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
+> ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
 
 * Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
@@ -79,14 +79,41 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Output : 
 
-> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/netstat.png)
+> ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/netstat.png)
 
 ## Description du problème 
 
-
+En regardant les symptômes de plus près, on peut s'apercevoir que lorsque le résolveur DNS reçoit une requête concernant la zone "formation.lab", il ne la connait ou ne la trouve pas. On peut donc en conclure que l'erreur se trouve du côté du résolveur DNS et plus précisement au niveau de son fichier de configuration.
 
 ## Proposition de solution
 
+### Solution
+
+Pour régler le problème, il faut ajouter les lignes suivantes dans le fichier de configuration du résolveur DNS "/etc/bind/named.conf" : 
+
+zone "formation.lab." IN {
+        type forward;
+        forwarders { 192.168.0.2; };
+        forward only;
+};
+
+zone "0.168.192.in-addr.arpa." IN {
+        type forward;
+        forwarders { 192.168.0.2; };
+        forward only;
+};
+
+### Vérification de la solution
+
+#### ping formation.lab
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_succes.png)
+
+* Le ping fonctionne correctement
 
 # Situation 3
 
