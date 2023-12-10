@@ -258,7 +258,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Output : 
 
-> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/dig_formation_fail.png)
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/dig_forward_fail.png)
 
 * Le dig effectuant une requête au résolveur DNS ne fonctionne pas.
 
