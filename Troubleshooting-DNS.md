@@ -222,11 +222,126 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ## Collecte des symptômes
 
+### ifconfig 
 
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+> ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ifconfig.png)
+
+* La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
+
+### ping formation.lab
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ping_formation_fail.png)
+
+* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
+
+### ping google.com
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ping_google.png)
+
+* Le ping vers le serveur web de google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
+
+### dig zone forward
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
+
+* Output : 
+
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/dig_formation_fail.png)
+
+* Le dig effectuant une requête au résolveur DNS ne fonctionne pas.
+
+### dig zone reverse
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine.
+
+* Output : 
+
+> ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/dig_reverse.png)
+
+* Le dig effectuant une requête au résolveur DNS fonctionne correctement, le résolveur DNS connait donc la zone "formation.lab" et le problème ne vient probablement pas de lui.
+
+### netstat -lnptu
+
+* Utilisé sur la machine "Resolver" avec 5 paramètres : -lnptu pour voir les connexions TCP/UDP, les adresses IP et les numéros de ports, le nom du programme associé à chaque connexion, et quels services sont en train d'écouter.
+
+* Output : 
+
+> ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/netstat.png)
 
 ## Description du problème 
 
+En regardant les symptômes de plus près, on peut s'apercevoir que lorsque le résolveur DNS reçoit une requête dig avec comme paramètre le nom de domaine, le dig ne fonctionne pas. Par contre, lorsqu'il reçoit une requête dig avec comme paramètre l'adresse IP, le dig fonctionne correctement. On peut donc en conclure que le problème se trouve du côté du fichier de zone forward puisque la zone reverse fonctionne.
 
+En ouvrant le fichier de zone forward, on s'aperçoit qu'il manque plusieurs "." qui représente la racine du domaine.
 
 ## Proposition de solution
 
+### Solution
+
+Pour régler le problème, il faut modifier le fichier de zone forward "/etc/bind/formation.lab" dans le SOA avec ces lignes : 
+
+```                             
+$ORIGIN formation.lab.
+$TTL 1d
+
+@       IN      SOA     soa.formation.lab.      vvds.ephec.be. (
+                2001062501 ; serial
+                21600      ; refresh after 6 hours
+                3600       ; retry after 1 hour
+                604800     ; expire after 1 week
+                86400 )    ; minimum TTL of 1 day
+;
+
+@       IN      NS      soa.formation.lab.
+@       IN      MX      10      mail
+
+soa             IN      A       192.168.0.2
+resolver        IN      A       192.168.0.1
+dhcpd           IN      A       192.168.0.3
+www             IN      A       192.168.0.4
+mail            IN      A       192.168.0.5
+```
+
+### Vérification de la solution
+
+#### ping formation.lab
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ping_formation_succes.png)
+
+* Le ping fonctionne correctement.
+
+#### dig zone forward
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
+
+* Output : 
+
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/dig_formation_succes.png)
+
+* Le dig retourne bien l'adresse IP correspondant au nom de domaine entré en paramètre.
+
+#### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/wireshark.png)
+
+* La trace Wireshark montre bien que le ping fonctionne correctement.
