@@ -61,7 +61,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
 
-* Le dig opérant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
+* Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
 ### dig zone reverse
 
@@ -70,6 +70,8 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 * Output : 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
+
+* Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
 ### netstat -lnptu
 
