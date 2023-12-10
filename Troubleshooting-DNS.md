@@ -31,7 +31,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
 
-* La machine "Client-1" possède bien une adresse IP. On peut donc en déduire que le serveur DHCP est fonctionnel.
+* La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
 
 ### ping formation.lab
 
