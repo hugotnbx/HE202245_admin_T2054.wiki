@@ -47,6 +47,14 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_google.png)
 
+### dig @192.168.0.1 www.formation.lab
+
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_fail.png)
+
 ## Description du problème 
 
 
