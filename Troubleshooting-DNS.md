@@ -33,7 +33,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ### ping formation.lab
 
-* Utilisé sur la machine "Client-1"
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
 * Output : 
 
@@ -41,19 +41,35 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ### ping google.com
 
-* Utilisé sur la machine "Client-1"
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
 * Output : 
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_google.png)
 
-### dig @192.168.0.1 www.formation.lab
+### dig zone forward
 
-* Utilisé sur la machine "Client-1"
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
 * Output : 
 
-> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_fail.png)
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
+
+### dig zone reverse
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine. 
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
+
+### netstat -lnptu
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : -lnptu pour voir les connexions TCP/UDP et voir quels services sont en train d'écouter
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
 
 ## Description du problème 
 
