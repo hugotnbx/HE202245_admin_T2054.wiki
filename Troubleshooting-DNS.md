@@ -31,6 +31,22 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
 
+### ping www.formation.lab
+
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_fail.png)
+
+### ping www.google.com
+
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+> ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_google.png)
+
 ## Description du problème 
 
 
