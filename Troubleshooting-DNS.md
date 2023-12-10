@@ -91,6 +91,7 @@ En regardant les symptômes de plus près, on peut s'apercevoir que lorsque le r
 
 Pour régler le problème, il faut ajouter les lignes suivantes dans le fichier de configuration du résolveur DNS "/etc/bind/named.conf" : 
 
+```
 zone "formation.lab." IN {
         type forward;
         forwarders { 192.168.0.2; };
@@ -102,6 +103,7 @@ zone "0.168.192.in-addr.arpa." IN {
         forwarders { 192.168.0.2; };
         forward only;
 };
+```
 
 ### Vérification de la solution
 
