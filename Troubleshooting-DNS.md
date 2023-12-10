@@ -68,6 +68,8 @@ Pour régler le problème, il faut ajouter la ligne suivante dans le fichier de 
 option domain-name-servers 192.168.0.1;
 ```
 
+Ensuite, on effectue un "dhclient -r" puis un "dhclient" sur la machine "Client-1" pour que les modifications lui soit apportée.
+
 ### Vérification de la solution
 
 #### ping formation.lab
@@ -138,23 +140,13 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Le ping vers le serveur web de google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
 
-### dig zone forward
+### dig
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
 * Output : 
 
 > ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
-
-* Le dig effectuant une requête au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
-
-### dig zone reverse
-
-* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine. 
-
-* Output : 
-
-> ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
 
 * Le dig effectuant une requête au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
@@ -202,7 +194,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 * Le ping fonctionne correctement.
 
-#### dig zone forward
+#### dig 
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
@@ -211,16 +203,6 @@ zone "0.168.192.in-addr.arpa." IN {
 > ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_succes.png)
 
 * Le dig retourne bien l'adresse IP correspondant au nom de domaine entré en paramètre.
-
-#### dig zone reverse
-
-* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine. 
-
-* Output : 
-
-> ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_succes.png)
-
-* Le dig retourne bien le nom de domaine correspondant à l'adresse IP entrée en paramètre.
 
 #### Trace Wireshark
 
