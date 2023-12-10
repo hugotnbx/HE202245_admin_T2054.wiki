@@ -27,9 +27,11 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Utilisé sur la machine "Client-1"
 
-* Output : La machine client possède bien une adresse IP. On peut donc en déduire que le serveur DHCP est fonctionnel.
+* Output : 
 
 > ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
+
+* La machine "Client-1" possède bien une adresse IP. On peut donc en déduire que le serveur DHCP est fonctionnel.
 
 ### ping formation.lab
 
@@ -39,6 +41,8 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_fail.png)
 
+* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
+
 ### ping google.com
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
@@ -47,6 +51,8 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_google.png)
 
+* Le ping vers le serveur web de google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
+
 ### dig zone forward
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
@@ -54,6 +60,8 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 * Output : 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
+
+* Le dig opérant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
 ### dig zone reverse
 
