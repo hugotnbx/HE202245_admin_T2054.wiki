@@ -27,7 +27,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Utilisé sur la machine "Client-1"
 
-* Output : 
+* Output : La machine client possède bien une adresse IP. On peut donc en déduire que le serveur DHCP est fonctionnel.
 
 > ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
 
