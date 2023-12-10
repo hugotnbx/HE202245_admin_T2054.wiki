@@ -14,3 +14,39 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 ## Proposition de solution
 
+
+# Situation 2
+
+## Symptôme
+
+L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+
+## Collecte des symptômes
+
+**ipconfig** : utilisé sur la machine "Client-1"
+
+Output : 
+
+## Description du problème 
+
+
+
+## Proposition de solution
+
+
+# Situation 3
+
+## Symptôme
+
+L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+
+## Collecte des symptômes
+
+
+
+## Description du problème 
+
+
+
+## Proposition de solution
+
