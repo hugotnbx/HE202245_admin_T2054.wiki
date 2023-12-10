@@ -113,7 +113,27 @@ zone "0.168.192.in-addr.arpa." IN {
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_succes.png)
 
-* Le ping fonctionne correctement
+* Le ping fonctionne correctement.
+
+#### dig zone forward
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
+
+* Output : 
+
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_succes.png)
+
+* Le dig retourne bien l'adresse IP correspondant au nom de domaine entré en paramètre.
+
+### dig zone reverse
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine. 
+
+* Output : 
+
+> ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_succes.png)
+
+* Le dig retourne bien le nom de domaine correspondant à l'adresse IP entrée en paramètre.
 
 # Situation 3
 
