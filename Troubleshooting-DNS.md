@@ -65,11 +65,11 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ### netstat -lnptu
 
-* Utilisé sur la machine "Client-1" avec 1 paramètre : -lnptu pour voir les connexions TCP/UDP et voir quels services sont en train d'écouter
+* Utilisé sur la machine "Resolver" avec 5 paramètres : -lnptu pour voir les connexions TCP/UDP, les adresses IP et les numéros de ports, le nom du programme associé à chaque connexion, et quels services sont en train d'écouter.
 
 * Output : 
 
-> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/netstat.png)
 
 ## Description du problème 
 
