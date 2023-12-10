@@ -6,14 +6,99 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 ## Collecte des symptômes
 
+### ifconfig 
 
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+> ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ifconfig.png)
+
+* La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
+
+### ping formation.lab
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_formation_fail.png)
+
+* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a donc probablement un problème du côté d'un des serveurs DNS ou du serveur DHCP.
+
+### ping google.com
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_google_fail.png)
+
+* Le ping vers le serveur web de google.com ne fonctionne pas non plus, le problème n'est donc pas seulement interne au réseau de l'entreprise.
+
+### dig 
+
+* Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
+
+* Output : 
+
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/dig_formation.png)
+
+* Le dig effectuant une requête au résolveur DNS fonctionne correctement, le problème ne vient donc probablement pas du coté du résolveur DNS mais plutôt du côté du serveur DHCP.
+
+### netstat -lnptu
+
+* Utilisé sur la machine "Resolver" avec 5 paramètres : -lnptu pour voir les connexions TCP/UDP, les adresses IP et les numéros de ports, le nom du programme associé à chaque connexion, et quels services sont en train d'écouter.
+
+* Output : 
+
+> ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/netstat.png)
 
 ## Description du problème 
 
-
+En regardant les symptômes de plus près, on peut s'apercevoir que lorsque le résolveur DNS reçoit une requête dig de la part de la machine "Client-1", il sait lui répondre et connait donc la zone "formation.lab". Par contre, lorsque la machine "Client-1" effectue un ping, elle ne trouve pas le résolveur DNS. On peut donc en conclure que la machine "Client-1" n'a ici pas reçu en paramètre l'adresse IP du résolveur DNS lorsqu'elle a reçu sa propre adresse IP de la part du serveur DHCP. 
 
 ## Proposition de solution
 
+### Solution
+
+Pour régler le problème, il faut ajouter la ligne suivante dans le fichier de configuration du serveur DHCP "/etc/dhcp/dhcpd.conf" : 
+
+```
+option domain-name-servers 192.168.0.1;
+```
+
+### Vérification de la solution
+
+#### ping formation.lab
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_formation_succes.png)
+
+* Le ping fonctionne correctement.
+
+#### ping google.com
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_google_succes.png)
+
+* Le ping fonctionne correctement.
+
+#### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/wireshark.png)
+
+* La trace Wireshark montre bien que le ping fonctionne correctement.
 
 # Situation 2
 
@@ -61,7 +146,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_formation_fail.png)
 
-* Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
+* Le dig effectuant une requête au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
 ### dig zone reverse
 
@@ -71,7 +156,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![dig zone reverse](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/dig_reverse_fail.png)
 
-* Le dig effectuant une demande au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
+* Le dig effectuant une requête au résolveur DNS ne fonctionne pas, le problème vient donc sûrement de celui-ci.
 
 ### netstat -lnptu
 
