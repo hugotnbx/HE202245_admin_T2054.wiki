@@ -125,7 +125,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 * Le dig retourne bien l'adresse IP correspondant au nom de domaine entré en paramètre.
 
-### dig zone reverse
+#### dig zone reverse
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et l'adresse IP pour laquelle on aimerait connaitre le nom de domaine. 
 
