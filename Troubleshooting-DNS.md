@@ -145,7 +145,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 > ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/wireshark.png)
 
-* La trace Wireshark montre bien que le ping vers www.formation.lab fonctionne.
+* La trace Wireshark montre bien que le ping fonctionne correctement.
 
 # Situation 3
 
