@@ -29,7 +29,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * Output : 
 
-![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
+> ![ifconfig](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ifconfig.png)
 
 ## Description du problème 
 
