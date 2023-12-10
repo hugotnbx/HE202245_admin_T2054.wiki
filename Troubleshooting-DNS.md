@@ -137,6 +137,16 @@ zone "0.168.192.in-addr.arpa." IN {
 
 * Le dig retourne bien le nom de domaine correspondant à l'adresse IP entrée en paramètre.
 
+#### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/wireshark.png)
+
+* La trace Wireshark montre bien que le ping vers www.formation.lab fonctionne.
+
 # Situation 3
 
 ## Symptôme
