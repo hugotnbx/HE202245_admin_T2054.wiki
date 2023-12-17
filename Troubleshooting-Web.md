@@ -36,7 +36,7 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 
 ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/wireshark_fail.png)
 
-* Lorsqu'on exécute la commande links http://www.formation.lab, la machine "Client-1" tente de communiquer avec la machine "www" sur le port 80 pour obtenir la page index de www.formation.lab. On peut constater que cette opération échoue et qu'un flag RST ferme immédiatement la connexion TCP entre les 2 machines. 
+* Lorsqu'on exécute la commande links http://www.formation.lab, la machine "Client-1" tente de communiquer avec la machine "www" sur le port 80 pour obtenir la page d'accueil de www.formation.lab. On peut constater que cette opération échoue et qu'un flag RST ferme immédiatement la connexion TCP entre les 2 machines. 
 
 ## Description du problème  
 
@@ -63,4 +63,33 @@ LogLevel debug
 
 ### Vérification de la solution
 
+#### links http://www.formation.lab
+
+* Utilisé sur la machine "Client-1"
+
+* Output : 
+
+![links](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/links_succes.png)
+
+* L'exécution de la commande links affiche bien la page d'accueil de www.formation.lab.
+
+#### netstat -lnptu
+
+* Utilisé sur la machine "www" avec 5 paramètres : -lnptu pour voir les connexions TCP/UDP, les adresses IP et les numéros de ports, le nom du programme associé à chaque connexion, et quels services sont en train d'écouter.
+
+* Output : 
+
+![netstat](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/netstat_succes.png)
+
+* On peut constater que le serveur "apache2" écoute désormais sur toutes les interfaces IPv6 sur le port 80. 
+
 #### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "www" et le switch.
+
+* Output : 
+
+![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/wireshark_succes.png)
+
+* La trace Wireshark montre bien que la requête HTTP est une réussite.
+
