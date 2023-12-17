@@ -40,7 +40,7 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 
 ## Description du problème  
 
-En regardant les symptômes de plus près, on peut s'apercevoir que la machine "Client-1" essaie de communiquer avec la machine "www" sur le port 80. Cependant, nous avons vu ci-dessus grâce à la commande netstat que le serveur "apache2" écoute sur le port 8080 et non sur le port 80. On peut donc en conclure que le serveur "apache2" a simplement été mal configuré et écoute sur le mauvais port.
+En regardant les symptômes de plus près, on peut s'apercevoir que la machine "Client-1" essaie de communiquer avec la machine "www" sur le port 80. Cependant, nous avons vu ci-dessus grâce à l'exécution de la commande netstat que le serveur "apache2" écoute sur le port 8080 et non sur le port 80. On peut donc en conclure que le serveur "apache2" a simplement été mal configuré et écoute sur le mauvais port.
 
 ## Proposition de solution
 
