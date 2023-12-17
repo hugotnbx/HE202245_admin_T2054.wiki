@@ -93,7 +93,7 @@ LogLevel debug
 
 ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/wireshark_succes.png)
 
-* La trace Wireshark montre bien que la requête HTTP est une réussite.
+* La trace Wireshark montre bien que la réponse HTTP contient le code de réussite 200. La requête HTTP est donc une réussite.
 
 # Situation 2
 
@@ -145,7 +145,7 @@ La page d'accueil du site web interne de l'entreprise qui vous consulte a toujou
 
 ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%202/wireshark_fail.png)
 
-* Lorsqu'on exécute la commande links http://www.formation.lab, la machine "Client-1" tente de communiquer avec la machine "www" sur le port 80 pour obtenir la page d'accueil de www.formation.lab. On peut constater que les 2 machines parviennent à communiquer ensemble mais que la réponse HTTP retourne le code d'erreur 404. La requête n'est donc pas une réussite. 
+* Lorsqu'on exécute la commande links http://www.formation.lab, la machine "Client-1" tente de communiquer avec la machine "www" sur le port 80 pour obtenir la page d'accueil de www.formation.lab. On peut constater que les 2 machines parviennent à communiquer ensemble mais que la réponse HTTP contient le code d'erreur 404. La requête HTTP n'est donc pas une réussite. 
 
 ## Description du problème  
 
@@ -193,4 +193,4 @@ LogLevel debug
 
 ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%202/wireshark_succes.png)
 
-* La trace Wireshark montre bien que la requête HTTP est une réussite.
+* La trace Wireshark montre bien que la réponse HTTP contient le code de réussite 200. La requête HTTP est donc une réussite.
