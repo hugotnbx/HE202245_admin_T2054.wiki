@@ -125,7 +125,7 @@ La page d'accueil du site web interne de l'entreprise qui vous consulte a toujou
 
 ![links](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%202/links_succes.png)
 
-* Lorsqu'on donne le lien complet vers la page d'accueil de www.formation.lab, la machine "Client-1" parvient à l'afficher. 
+* Lorsqu'on donne le chemin complet vers la page d'accueil de www.formation.lab, la machine "Client-1" parvient à l'afficher. 
 
 ### netstat -lnptu
 
