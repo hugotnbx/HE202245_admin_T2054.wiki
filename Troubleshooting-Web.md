@@ -16,7 +16,7 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 
 ![links fail](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/links_fail.png)
 
-* La machine "Client-1" ne parvient pas à afficher la page index de www.formation.lab.
+* La machine "Client-1" ne parvient pas à afficher la page d'accueil de www.formation.lab.
 
 ### netstat -lnptu
 
