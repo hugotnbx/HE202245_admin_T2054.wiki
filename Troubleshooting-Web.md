@@ -69,6 +69,8 @@ LogLevel debug
 
 * Output : 
 
+![links](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/links.png)
+
 ![links](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Web%201/links_succes.png)
 
 * L'exécution de la commande links affiche bien la page d'accueil de www.formation.lab.
