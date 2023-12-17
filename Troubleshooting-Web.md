@@ -155,12 +155,12 @@ En regardant les symptômes de plus près, on peut s'apercevoir que la machine "
 
 ### Solution
 
-Pour régler le problème, il faut ajouter une ligne dans le fichier de configuration "/etc/apache2/apache2.conf" de la machine "www" qui précise quelle est la page par défaut à afficher lorsqu'une machine client accède à un répertoire sur le serveur sans préciser de fichier en particulier : 
+Pour régler le problème, il faut ajouter la ligne **DirectoryIndex** dans le fichier de configuration "/etc/apache2/apache2.conf" de la machine "www" qui précise quelle est la page par défaut à afficher lorsqu'une machine client accède à un répertoire sur le serveur sans préciser de fichier en particulier : 
 
 ```
 Listen 80
 ServerName www.formation.lab
-**DirectoryIndex index.html**
+DirectoryIndex index.html
 
 IncludeOptional mods-enabled/*.load
 IncludeOptional mods-enabled/*.conf
