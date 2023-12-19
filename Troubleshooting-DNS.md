@@ -242,7 +242,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 > ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/wireshark.png)
 
-* La trace Wireshark montre bien que le ping fonctionne correctement.
+* La trace Wireshark montre bien que le résolveur DNS parvient à trouver la zone "formation.lab" et que le ping fonctionne correctement.
 
 # Situation 3
 
@@ -384,4 +384,4 @@ mail            IN      A       192.168.0.5
 
 > ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/wireshark.png)
 
-* La trace Wireshark montre bien que le ping fonctionne correctement.
+* La trace Wireshark montre bien que la zone forward est désormais opérationnelle et que le ping fonctionne correctement.
