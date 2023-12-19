@@ -224,7 +224,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 * Le ping fonctionne correctement.
 
-#### dig 
+#### dig @192.168.0.1 www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
