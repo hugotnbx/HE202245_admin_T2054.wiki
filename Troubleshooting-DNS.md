@@ -262,7 +262,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
 
-### ping formation.lab
+### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -270,9 +270,9 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ping_formation_fail.png)
 
-* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
+* Le ping vers www.formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
 
-### ping google.com
+### ping www.google.com
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -280,7 +280,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/ping_google.png)
 
-* Le ping vers le serveur web de google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
+* Le ping vers www.google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
 
 ### dig zone forward
 
@@ -309,6 +309,16 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 * Output : 
 
 > ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/netstat.png)
+
+### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%203/wireshark_fail.png)
+
+* La trace Wireshark montre bien que lorsque la machine "Client-1" effectue un dig avec comme paramètre le nom de domaine pour lequel on aimerait connaitre l'adresse IP associée, le dig échoue. Cependant, lorsqu'elle effectue un dig avec comme paramètre l'adresse IP pour laquelle on aimerait connaitre le nom de domaine associé, le dig marche correctement. Le problème vient donc probablement du fichier de zone forward.
 
 ## Description du problème 
 
@@ -346,7 +356,7 @@ mail            IN      A       192.168.0.5
 
 ### Vérification de la solution
 
-#### ping formation.lab
+#### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
