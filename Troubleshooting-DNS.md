@@ -16,7 +16,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 * La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
 
-### ping formation.lab
+### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -24,9 +24,9 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_formation_fail.png)
 
-* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a donc probablement un problème du côté d'un des serveurs DNS ou du serveur DHCP.
+* Le ping vers www.formation.lab échoue car il ne parvient pas à trouver l'adresse IP du résolveur DNS qu'il veut interroger. Il y a donc probablement un problème du côté d'un des serveurs DNS ou du serveur DHCP.
 
-### ping google.com
+### ping www.google.com
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -34,9 +34,19 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/ping_google_fail.png)
 
-* Le ping vers le serveur web de google.com ne fonctionne pas non plus, le problème n'est donc pas seulement interne au réseau de l'entreprise.
+* Le ping vers www.google.com échoue également, le problème n'est donc pas seulement interne au réseau de l'entreprise.
 
-### dig 
+### dig www.formation.lab 
+
+* Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
+
+* Output : 
+
+> ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/dig_no_server.png)
+
+* Le dig échoue car, comme pour le ping, il ne parvient pas à trouver l'adresse IP du résolveur DNS qu'il veut interroger.
+
+### dig @192.168.0.1 www.formation.lab 
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
@@ -44,7 +54,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 > ![dig zone forward](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/dig_formation.png)
 
-* Le dig effectuant une requête au résolveur DNS fonctionne correctement, le problème ne vient donc probablement pas du coté du résolveur DNS mais plutôt du côté du serveur DHCP.
+* Cette fois ci, on indique l'adresse IP du résolveur DNS que le dig doit interroger. La commande fonctionne correctement, le problème ne vient donc probablement pas du coté du résolveur DNS mais plutôt du côté du serveur DHCP.
 
 ### netstat -lnptu
 
@@ -54,9 +64,19 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 > ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/netstat.png)
 
+### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/wireshark_dig.png)
+
+* La trace Wireshark montre que lorsqu'on effectue la commande "dig @192.168.0.1 www.formation.lab", la machine "Client-1" effectue bien une requête DNS au résolveur et reçoit bien une réponse. Lorsqu'on ne précise pas l'adresse IP du résolveur DNS comme paramètre à la commande dig, la trace Wireshark n'affiche rien car il n'y a aucune requête DNS réalisée.
+
 ## Description du problème 
 
-En regardant les symptômes de plus près, on peut s'apercevoir que lorsque le résolveur DNS reçoit une requête dig de la part de la machine "Client-1", il sait lui répondre et connait donc la zone "formation.lab". Par contre, lorsque la machine "Client-1" effectue un ping, elle ne trouve pas le résolveur DNS. On peut donc en conclure que la machine "Client-1" n'a ici pas reçu en paramètre l'adresse IP du résolveur DNS lorsqu'elle a reçu sa propre adresse IP de la part du serveur DHCP. 
+En regardant les symptômes de plus près, on peut s'apercevoir que lorsque la machine "Client-1" effectue la commande dig en lui précisant l'adresse IP du résolveur DNS en paramètre, le résolveur sait lui répondre et connait donc la zone "formation.lab". Par contre, lorsque la machine "Client-1" effectue un dig sans préciser quelle est l'adresse IP du résolveur DNS à interroger, elle ne le trouve pas. On peut donc en conclure que la machine "Client-1" n'a ici pas reçu en paramètre l'adresse IP du résolveur DNS lorsqu'elle a reçu sa propre adresse IP de la part du serveur DHCP. 
 
 ## Proposition de solution
 
@@ -72,7 +92,7 @@ Ensuite, on effectue un "dhclient -r" puis un "dhclient" sur la machine "Client-
 
 ### Vérification de la solution
 
-#### ping formation.lab
+#### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -82,7 +102,7 @@ Ensuite, on effectue un "dhclient -r" puis un "dhclient" sur la machine "Client-
 
 * Le ping fonctionne correctement.
 
-#### ping google.com
+#### ping www.google.com
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -100,7 +120,7 @@ Ensuite, on effectue un "dhclient -r" puis un "dhclient" sur la machine "Client-
 
 > ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%201/wireshark.png)
 
-* La trace Wireshark montre bien que le ping fonctionne correctement.
+* La trace Wireshark montre bien que le dig utilisé sans préciser l'adresse IP du résolveur DNS et le ping fonctionne correctement.
 
 # Situation 2
 
