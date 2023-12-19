@@ -140,7 +140,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 * La machine "Client-1" possède bien une adresse IP qu'elle a reçu de la part du serveur DHCP.
 
-### ping formation.lab
+### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -148,9 +148,9 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.formation.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_formation_fail.png)
 
-* Le ping vers le serveur web de formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
+* Le ping vers www.formation.lab ne fonctionne pas, il y a probablement un problème du côté d'un des serveurs DNS.
 
-### ping google.com
+### ping www.google.com
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
@@ -158,9 +158,9 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 > ![ping www.google.com](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/ping_google.png)
 
-* Le ping vers le serveur web de google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
+* Le ping vers www.google.com fonctionne correctement, cela confirme que le problème est bien interne au réseau de l'entreprise. 
 
-### dig
+### dig @192.168.0.1 www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 2 paramètres : l'adresse IP du résolveur DNS et le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
 
@@ -177,6 +177,16 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 * Output : 
 
 > ![netstat -lnptu](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/netstat.png)
+
+### Trace Wireshark
+
+* Utilisé sur le lien entre la machine "Resolver" et le switch. 
+
+* Output : 
+
+> ![wireshark](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Labo%202/wireshark_fail.png)
+
+* La trace Wireshark montre que via le ping ou le dig, la machine "Client-1" parvient à interroger le résolveur DNS. Cependant, le résolveur ne parvient pas à trouver la zone "formation.lab".
 
 ## Description du problème 
 
@@ -204,7 +214,7 @@ zone "0.168.192.in-addr.arpa." IN {
 
 ### Vérification de la solution
 
-#### ping formation.lab
+#### ping www.formation.lab
 
 * Utilisé sur la machine "Client-1" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
 
