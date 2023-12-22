@@ -215,7 +215,7 @@ LogLevel debug
 
 * Output : 
 
-> ![wireshark links succes](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Avanc%C3%A9%201/wireshark_links_succes.png)
+> ![wireshark links succes](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Avanc%C3%A9%201/wireshark_succes.png)
 
 * La trace Wireshark montre bien que la réponse HTTP contient le code de réussite 200. La requête HTTP est donc une réussite.
 
