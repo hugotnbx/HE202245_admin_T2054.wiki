@@ -107,6 +107,36 @@ mail         IN     A       192.168.0.5
 
 ### Vérification des solutions
 
+#### named-checkconf named.conf
+
+* Utilisé sur la machine "SOA" avec 1 paramètre : le fichier de configuration qu'on veut vérifier.
+
+* Output : 
+
+> ![checkconf](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Avanc%C3%A9%201/checkconf.png)
+
+* La configuration du SOA est correcte, le message d'erreur pour cette commande n'est ici pas important.
+
+#### named-checkzone woodytoys.lab woodytoys-lab.zone
+
+* Utilisé sur la machine "SOA" avec 2 paramètres : la zone et le fichier de zone qu'on veut vérifier.
+
+* Output : 
+
+> ![checkzone](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Avanc%C3%A9%201/checkzone.png)
+
+* La configuration de la zone "woodytoys.lab" est correcte.
+
+#### ping www.woodytoys.lab
+
+* Utilisé sur la machine "Directeur" avec 1 paramètre : le nom de domaine vers lequel on veut effectuer le ping.
+
+* Output : 
+
+> ![ping www.woodytoys.lab](https://github.com/hugotnbx/HE202245_admin_T2054/blob/main/Avanc%C3%A9%201/ping.png)
+
+* Le ping fonctionne correctement.
+
 #### dig www.woodytoys.lab
 
 * Utilisé sur la machine "Directeur" avec 1 paramètre : le nom de domaine pour lequel on aimerait connaitre l'adresse IP.
